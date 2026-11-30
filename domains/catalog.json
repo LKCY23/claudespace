@@ -261,7 +261,7 @@
         "author": "Matt Pocock",
         "upstream": {
           "repo": "mattpocock/skills",
-          "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+          "commit": "9d775f407fb793553675fbe2c12749c89263825d",
           "path": "skills/engineering/code-review"
         }
       },
