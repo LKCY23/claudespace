@@ -1,6 +1,6 @@
 {
   "repo": "Imbad0202/academic-research-skills",
-  "sha": "1d42587c373890394edf0d0f9976069e13804b34",
+  "sha": "4dbab7671724de50341a6daa2d3a789267ae660b",
   "path": "academic-paper-reviewer",
   "packaging": "Historical source verified by Git blob and executable mode; local repairs retain upstream fingerprints.",
   "files": {
@@ -10,11 +10,11 @@
     },
     "agents/devils_advocate_reviewer_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/devils_advocate_reviewer_agent.md",
-      "sha256": "3f39bad01d78a403da4318ed477acde13c3171ca61e96ee24c9404dade5ec1de"
+      "sha256": "7440b435c7683af7991c0d6bc15c8597700b47d367648c5112f36ab5dd9dd46d"
     },
     "agents/domain_reviewer_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/domain_reviewer_agent.md",
-      "sha256": "5f09b9b348814370c14185d6266622766ef36ab0942a14809c077771f5cbc932"
+      "sha256": "0dba1aed343bf134a9261e92037e99aab1af34aa81115193dc8a95aa587e23a0"
     },
     "agents/editorial_synthesizer_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/editorial_synthesizer_agent.md",
@@ -22,7 +22,7 @@
     },
     "agents/eic_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/eic_agent.md",
-      "sha256": "9690e570d081bfcdef6da23fb93064af4028c9d6b766fcbcf0cf0981463d492f"
+      "sha256": "649f5766403aad8b659584bc1999aff8f9e1f2e85cc56e6c221d6d48aea22280"
     },
     "agents/field_analyst_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/field_analyst_agent.md",
@@ -30,11 +30,11 @@
     },
     "agents/methodology_reviewer_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/methodology_reviewer_agent.md",
-      "sha256": "7369527eb99f1ca2a7351a338a4e7ef0df482d3fb516056d271a944eb7d6d8b9"
+      "sha256": "571761bc68b4f75e7d6ff7a1a1baae6e0e5daaed9fc39785815ab369c01fa7e4"
     },
     "agents/perspective_reviewer_agent.md": {
       "upstream_path": "academic-paper-reviewer/agents/perspective_reviewer_agent.md",
-      "sha256": "a99386515c1e9e5b73e91f3f9cd62f6ec3660f03e229371ad53531fa165cf007"
+      "sha256": "64302e367fd60868bc2be2e9f527f286bda88806003fcceb1fadd3b61d73e8ac"
     },
     "examples/hei_paper_review_example.md": {
       "upstream_path": "academic-paper-reviewer/examples/hei_paper_review_example.md",
@@ -90,7 +90,7 @@
     },
     "references/reviewer_sprint_prompt_source.md": {
       "upstream_path": "academic-paper-reviewer/references/reviewer_sprint_prompt_source.md",
-      "sha256": "91d9742d8f00fe5370d5c574d2708126513dd752376342920dde3d3788be65a8"
+      "sha256": "5c2a188e09ad3278e3769600aabc58a1b74d745713d534c844c0bd97f95c6fce"
     },
     "references/sprint_contract_protocol.md": {
       "upstream_path": "academic-paper-reviewer/references/sprint_contract_protocol.md",
@@ -102,7 +102,7 @@
     },
     "references/top_journals_by_field.md": {
       "upstream_path": "academic-paper-reviewer/references/top_journals_by_field.md",
-      "sha256": "9a163c97714ddcd4f3d7bcb2beb72ca454c880fe08c255afb43177f3db17ed57"
+      "sha256": "c647836e877be9278a4d56aa88edfc5d5a81b7645b709083fb77f6e7eb90c63f"
     },
     "templates/author_letter_template.md": {
       "upstream_path": "academic-paper-reviewer/templates/author_letter_template.md",
@@ -122,9 +122,9 @@
     },
     "shared/agents/compliance_agent.md": {
       "upstream_path": "shared/agents/compliance_agent.md",
-      "sha256": "901677ebb59de09fd6912eca539956c6d97bdcfef68447538b473c4af4a068e8",
       "upstream_sha256": "cf51ff7a3bf3fb40fa072e465974fdd934c4922392f57cb6609f24bd4cbef0b9",
-      "upstream_executable": false
+      "upstream_executable": false,
+      "sha256": "901677ebb59de09fd6912eca539956c6d97bdcfef68447538b473c4af4a068e8"
     },
     "shared/artifact_reproducibility_pattern.md": {
       "upstream_path": "shared/artifact_reproducibility_pattern.md",
@@ -148,9 +148,9 @@
     },
     "shared/compliance_checkpoint_protocol.md": {
       "upstream_path": "shared/compliance_checkpoint_protocol.md",
-      "sha256": "153008fd5b042d7383e9c16ed77902653690197bb3907b9eb45e5e7e2a566ad9",
       "upstream_sha256": "3ce124b711747e2921ee5ee04fb18fced3d2ebea1c9b3df9fc1953f0da36e6ef",
-      "upstream_executable": false
+      "upstream_executable": false,
+      "sha256": "153008fd5b042d7383e9c16ed77902653690197bb3907b9eb45e5e7e2a566ad9"
     },
     "shared/compliance_report.schema.json": {
       "upstream_path": "shared/compliance_report.schema.json",
@@ -370,7 +370,7 @@
     },
     "shared/contracts/passport/literature_corpus_entry.schema.json": {
       "upstream_path": "shared/contracts/passport/literature_corpus_entry.schema.json",
-      "sha256": "53507ada94248af31c25a93552a1e32ac05862671316821d2264ece7dbbfff70"
+      "sha256": "ba346135e6cc65688af05e8408ca68abae09d8a82eae6eb42b27e42388be875b"
     },
     "shared/contracts/passport/preregistration_artifact.schema.json": {
       "upstream_path": "shared/contracts/passport/preregistration_artifact.schema.json",
@@ -614,9 +614,9 @@
     },
     "shared/handoff_schemas.md": {
       "upstream_path": "shared/handoff_schemas.md",
-      "sha256": "949f757448525ef0775f3dda272172241607aba42cac2c5a804be744a72741ac",
       "upstream_sha256": "a75f2c0c83d68b475ba0332d8fb7f655375d56d04c3f6a6d8ec5bf28e1f68a32",
-      "upstream_executable": false
+      "upstream_executable": false,
+      "sha256": "949f757448525ef0775f3dda272172241607aba42cac2c5a804be744a72741ac"
     },
     "shared/human_subjects_authority_registry.json": {
       "upstream_path": "shared/human_subjects_authority_registry.json",
@@ -632,9 +632,9 @@
     },
     "shared/output_language_pair.md": {
       "upstream_path": "shared/output_language_pair.md",
-      "sha256": "3bd4fd09aace7450842e9cf4ec5d9f648a8e53b781ed6af35a2ac6e98ec0f97a",
       "upstream_sha256": "d0fd4a76c56609c9c03ae51e5a55cd932dc29fc2ff5dc957eb211da47cd2e705",
-      "upstream_executable": false
+      "upstream_executable": false,
+      "sha256": "3bd4fd09aace7450842e9cf4ec5d9f648a8e53b781ed6af35a2ac6e98ec0f97a"
     },
     "shared/policy_data/nature_policy.md": {
       "upstream_path": "shared/policy_data/nature_policy.md",
