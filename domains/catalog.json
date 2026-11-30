@@ -441,7 +441,7 @@
         "author": "pbakaus",
         "upstream": {
           "repo": "pbakaus/impeccable",
-          "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
           "path": ".agents/skills/impeccable"
         }
       },
@@ -452,7 +452,7 @@
       "source": {
         "kind": "external",
         "repo": "pbakaus/impeccable",
-        "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+        "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
         "path": ".agents/skills/impeccable"
       },
       "compatibility": {
