@@ -496,7 +496,7 @@
       "source": {
         "kind": "external",
         "repo": "LKCY23/clarity",
-        "commit": "df180b7a8767d7aafec95b25511e39f087d04df7",
+        "commit": "380d476f39ec3cd208357af8b5bd41ad345c5367",
         "path": "release/plugin"
       },
       "compatibility": {
