@@ -1,6 +1,6 @@
 {
   "repo": "mattpocock/skills",
-  "sha": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "sha": "9d775f407fb793553675fbe2c12749c89263825d",
   "path": "skills/engineering/code-review",
   "packaging_revision": 3,
   "packaging": "Original skills and references unchanged; only plugin manifests added.",
@@ -31,7 +31,7 @@
     },
     "skills/setup-matt-pocock-skills/issue-tracker-github.md": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
-      "sha256": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692"
+      "sha256": "e1e8bb49fbc9db7b4d469e5b92bc8cdac9fff16829cbbd5c2f6b59b97792de54"
     },
     "skills/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
