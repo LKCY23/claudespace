@@ -862,7 +862,7 @@
         "author": "Imbad0202",
         "upstream": {
           "repo": "Imbad0202/academic-research-skills",
-          "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+          "commit": "28a5f9ffd4ed70a80013decbf523e0ddfb5ef256",
           "path": "academic-paper"
         },
         "baseline": "Historical source matched to installed content; package UPSTREAM.json records originals and reviewed local repairs."
@@ -926,7 +926,7 @@
         "author": "Imbad0202",
         "upstream": {
           "repo": "Imbad0202/academic-research-skills",
-          "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+          "commit": "28a5f9ffd4ed70a80013decbf523e0ddfb5ef256",
           "path": "academic-paper-reviewer"
         },
         "baseline": "Historical source matched to installed content; package UPSTREAM.json records originals and reviewed local repairs."
