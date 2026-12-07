@@ -1,6 +1,6 @@
 {
   "repo": "mattpocock/skills",
-  "sha": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "sha": "3744ea927a04433bce380acf70dcb4e7aa18c217",
   "path": "skills/engineering/code-review",
   "packaging_revision": 3,
   "packaging": "Original skills and references unchanged; only plugin manifests added.",
@@ -11,7 +11,7 @@
     },
     "skills/code-review/SKILL.md": {
       "upstream_path": "skills/engineering/code-review/SKILL.md",
-      "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd"
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d"
     },
     "skills/code-review/agents/openai.yaml": {
       "upstream_path": "skills/engineering/code-review/agents/openai.yaml",
@@ -19,7 +19,7 @@
     },
     "skills/setup-matt-pocock-skills/SKILL.md": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "sha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed"
+      "sha256": "14c6910d9475413c7f5bc515de24d2e1534b221b0e41ef13cc3fc828b66e43f5"
     },
     "skills/setup-matt-pocock-skills/agents/openai.yaml": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
@@ -31,7 +31,7 @@
     },
     "skills/setup-matt-pocock-skills/issue-tracker-github.md": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
-      "sha256": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692"
+      "sha256": "e1e8bb49fbc9db7b4d469e5b92bc8cdac9fff16829cbbd5c2f6b59b97792de54"
     },
     "skills/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
       "upstream_path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
