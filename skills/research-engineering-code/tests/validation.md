@@ -1,5 +1,21 @@
 # Validation
 
+## 0.5.0: five questions, cost at real size — 2026-12-26
+
+Change (0.4.4 preserved in [variants/previous-0.4.4](variants/previous-0.4.4)): section 5 asks five questions, among them whether the code works at real size, and says when a test may be retired. `SKILL.md` and `references/test-patterns.md` are no longer than in 0.4.4.
+
+One replay, not an evaluation: an optimization step of a real research project was cut out of its code, and one Opus session at high effort built it again with this version and the project's own developer role, without network tools or the project's later history. The brief did not mention speed.
+
+| Point | The project's earlier code | The replay |
+| --- | --- | --- |
+| The project's own reference tests, not shown to the session | pass | 14 of 14 pass |
+| Final state and verdict on 192 states of a full-size model | the reference | equal in 192 |
+| Full model builds in one call that acts | 86 to 89 | 0 |
+
+- The session profiled at the largest real size, kept a plain version as the reference, wrote a test that counts builds, and reported the cost.
+- The log of its steps differs in one point: it leaves out steps that change nothing. The specification does not settle this, and the session named the choice.
+- **What this does not show:** one run, a newer model than the one that wrote the earlier code, and a role text that also asks for a profile. The gain cannot be put down to this skill alone. The interactive cases were not run on 0.5.0. The sentences on retiring tests, on failing tests and on bad input were reworded after the run.
+
 ## Registration — 2026-11-14
 
 0.4.2 is registered in the root `catalog.json` as `research-engineering-code` (kind skill, tracked source `skills/research-engineering-code`, manual updates, Codex and Claude Code entries `SKILL.md`). Both validation statuses are left as `not-evaluated`, like the repository's other skills: the evidence below is a small pilot on Claude Code only, and no acceptance level was agreed. It is not listed in `marketplaces.json`, so it is not published to a marketplace.

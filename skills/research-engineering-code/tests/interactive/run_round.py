@@ -32,6 +32,7 @@ TESTS = HERE.parent
 SKILL = TESTS.parent
 VARIANT_SOURCES = {
     "current": SKILL,
+    "previous-0.4.4": TESTS / "variants" / "previous-0.4.4",
     "previous-0.4.3": TESTS / "variants" / "previous-0.4.3",
     "previous-0.4.2": TESTS / "variants" / "previous-0.4.2",
     "previous-0.4.1": TESTS / "variants" / "previous-0.4.1",
