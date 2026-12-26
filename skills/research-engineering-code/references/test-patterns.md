@@ -1,6 +1,6 @@
 # Test patterns for experiment code
 
-Short patterns for the rules in SKILL.md. Each is stated in general terms, with a Python example where code helps. Write them in whatever test framework the project already uses; the table at the end maps the main assertions to other ecosystems.
+Short patterns for the rules in SKILL.md, with Python examples. Write them in the test framework the project already uses; the table at the end maps the main assertions to other ecosystems.
 
 ## Known value from an independent source
 
@@ -20,16 +20,33 @@ def test_cross_entropy():
     assert cross_entropy(logits, targets) == pytest.approx(expected)
 ```
 
-Other independent sources: a closed-form special case (an ODE with an exact solution, a Gaussian with known moments), a value from a trusted library or another language, a published worked example.
+Other independent sources: a closed-form special case (an ODE with an exact solution, a Gaussian with known moments), a value from a trusted library, a published worked example.
 
 ## Properties when no literal is handy
 
-Symmetry, invariance to order or batch split, zero when inputs are equal, outputs summing to one, monotonicity in a parameter, conservation of a quantity, convergence at the expected order when a step size halves.
+Symmetry, invariance to order or batch split, zero when inputs are equal, outputs summing to one, monotonicity in a parameter, conservation of a quantity, convergence at the expected order when a step size halves. Check it over many seeded random inputs, which reach cases nobody thought of.
+
+## Old against new
+
+For a refactoring, a cache or a faster version, the old or simple version is the reference. Compare on random inputs that reach every branch.
 
 ```python
-def test_accuracy_is_invariant_to_sample_order():
-    perm = np.random.default_rng(0).permutation(len(labels))
-    assert accuracy(preds[perm], labels[perm]) == accuracy(preds, labels)
+@pytest.mark.parametrize("seed", range(50))
+def test_fast_ranking_equals_the_simple_one(seed):
+    rows = random_rows(np.random.default_rng(seed))
+    assert rank_fast(rows) == rank_simple(rows)
+```
+
+## Work at real size
+
+Seconds vary with the machine, counts do not. Profile once at the largest real size, then count the expensive call on an input large enough to repeat it.
+
+```python
+def test_projection_builds_the_model_at_most_three_times(monkeypatch):
+    build = Mock(wraps=model.build)
+    monkeypatch.setattr(model, "build", build)
+    project(large_case(rows=300))
+    assert build.call_count <= 3
 ```
 
 ## Null control
@@ -41,12 +58,6 @@ def test_smoothing_zero_matches_unsmoothed_loss():
     assert cross_entropy(logits, targets, label_smoothing=0.0) == pytest.approx(
         cross_entropy(logits, targets)
     )
-
-def test_independent_predictions_give_chance_accuracy():
-    rng = np.random.default_rng(0)
-    labels = rng.integers(0, 2, size=2000)
-    preds = rng.integers(0, 2, size=2000)
-    assert accuracy(preds, labels) == pytest.approx(0.5, abs=0.05)
 ```
 
 ## Reproducibility
@@ -63,15 +74,6 @@ def test_same_seed_gives_same_batches():
 
 A function that draws from a hidden global generator can be neither tested this way nor reproduced. Where bit-exact repetition is impossible, as with some GPU kernels or parallel reductions, compare within a tolerance and say why in the test.
 
-## Shape, range and finiteness
-
-```python
-def test_forward_returns_one_logit_row_per_sample():
-    out = model_forward(params, np.zeros((5, 3)))
-    assert out.shape == (5, 2)
-    assert np.isfinite(out).all()
-```
-
 ## Loud failure
 
 ```python
@@ -80,22 +82,15 @@ def test_rejects_targets_outside_class_range():
         cross_entropy(np.zeros((2, 3)), np.array([0, 3]))
 ```
 
-Match on a word from the message, so the test fails if a different error is raised for a different reason. For a command-line tool, assert a non-zero exit status and a message on stderr.
+Match on a word from the message, so that another error does not pass. For a command-line tool, assert a non-zero exit status and a message on stderr.
 
 ## Restoring global state
 
-Save before the test, restore after it: random generators, logger handlers and levels, environment variables, the working directory, default dtype, registries, module-level caches. In pytest, `monkeypatch` does this for environment variables and attributes; a fixture with `yield` does it for the rest.
+Save before the test and restore after it: random generators, loggers, environment variables, the working directory, default dtype, registries, module-level caches. In pytest, `monkeypatch` or a fixture with `yield` does it.
 
 ## Files and boundaries
 
 Write to a temporary directory, never the repository or the home directory. For anything that crosses a process or language boundary, test a round trip: what one side writes, the other side reads back unchanged, and a malformed file is rejected with a clear error.
-
-```python
-def test_save_then_load_returns_equal_metrics(tmp_path):
-    path = tmp_path / "metrics.json"
-    save_metrics({"accuracy": 0.75}, path)
-    assert load_metrics(path) == {"accuracy": 0.75}
-```
 
 ## End-to-end smoke test
 
@@ -109,11 +104,15 @@ def test_pipeline_writes_finite_metrics(tmp_path):
     assert math.isfinite(summary["abs_error"])
 ```
 
-It checks the wiring: that every stage runs, the formats match and the outputs are well formed. Do not assert that a loss decreased unless the setup makes that certain. Where a closed-form or known answer exists for the tiny case, assert it; that turns the smoke test into a check of the science as well.
+It checks the wiring. Do not assert that a loss decreased unless the setup makes that certain. Where the tiny case has a known answer, assert it; that checks the science as well.
 
 ## Slow and hardware-bound tests
 
-Mark them the way the project does (a pytest marker, a CTest label, a separate make target) and leave them out of the default run, so the suite a developer runs after every change finishes in seconds.
+Mark them the way the project does and leave them out of the default run, so that it finishes in seconds. Say where they do run.
+
+## Can the test fail?
+
+Break the line it protects in memory, for example swap a sign or two outputs. If the test still passes, choose an input on which right and wrong differ.
 
 ## Tolerances
 
