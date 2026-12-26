@@ -14,7 +14,7 @@ One replay, not an evaluation: an optimization step of a real research project w
 
 - The session profiled at the largest real size, kept a plain version as the reference, wrote a test that counts builds, and reported the cost.
 - The log of its steps differs in one point: it leaves out steps that change nothing. The specification does not settle this, and the session named the choice.
-- **What this does not show:** one run, a newer model than the one that wrote the earlier code, and a role text that also asks for a profile. The gain cannot be put down to this skill alone. The interactive cases were not run on 0.5.0.
+- **What this does not show:** one run, a newer model than the one that wrote the earlier code, and a role text that also asks for a profile. The gain cannot be put down to this skill alone. The interactive cases were not run on 0.5.0. The sentences on retiring tests, on failing tests and on bad input were reworded after the run.
 
 ## Registration — 2026-11-14
 
