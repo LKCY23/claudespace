@@ -1,0 +1,4 @@
+interface:
+  display_name: "macOS Storage Maintenance"
+  short_description: "Audit, archive, and safely clean macOS disk space"
+  default_prompt: "Use $mac-storage-maintenance to audit storage usage on this Mac or a remote Mac over SSH, classify cleanup candidates safely, and verify space reclaimed."

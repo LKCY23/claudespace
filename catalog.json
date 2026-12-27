@@ -832,6 +832,56 @@
         "strategy": "branch",
         "target": "main"
       }
+    },
+    "mac-storage-maintenance": {
+      "kind": "skill",
+      "description": "Audit, archive, and safely clean disk space on local or remote (SSH) macOS machines using a read-only-first, checksum-verified workflow. Use when the user asks to check disk usage, free storage space, diagnose huge macOS System Data (系统数据), inspect large folders or Docker/VM/cache bloat, deduplicate Downloads/Documents, or maintain storage on this Mac or a remote Mac such as mac-mini (清理存储、磁盘空间排查、系统数据过大、清理缓存、归档虚拟机、清理本机或 Mac mini 空间). Do not use for routine repo-only git cleanup or non-storage system administration.",
+      "origin": {
+        "type": "self",
+        "author": "LKCY23"
+      },
+      "maintenance": {
+        "owner": "ours",
+        "mode": "original"
+      },
+      "source": {
+        "kind": "tracked",
+        "path": "skills/mac-storage-maintenance"
+      },
+      "compatibility": {
+        "codex": {
+          "mode": "native",
+          "entry": "SKILL.md",
+          "validation": {
+            "status": "not-evaluated"
+          }
+        },
+        "claude-code": {
+          "mode": "native",
+          "entry": "SKILL.md",
+          "validation": {
+            "status": "not-evaluated"
+          }
+        },
+        "antigravity": {
+          "mode": "native",
+          "entry": "SKILL.md",
+          "validation": {
+            "status": "not-evaluated"
+          }
+        }
+      },
+      "requires": {
+        "bindings": {
+          "install_root": {
+            "kind": "path",
+            "required": false
+          }
+        }
+      },
+      "update": {
+        "strategy": "manual"
+      }
     }
   }
 }
