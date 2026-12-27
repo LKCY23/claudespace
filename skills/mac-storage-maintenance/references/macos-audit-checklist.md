@@ -34,18 +34,30 @@ source of truth.
     (`docker image prune -f`, **not** `-a` unless approved).
   - **Tagged/specific images**: List project, age, container references, and
     unique size; delete approved IDs with `docker image rm --no-prune <id...>`.
-  - **Stopped containers**: Tiny themselves, but they pin images as "active" and
-    block pruning. List exit age and associated project before proposing removal.
+  - **Stopped containers (check writable layer!)**: Even when small, a
+    container's writable layer can hold irreplaceable files written outside
+    mounted volumes (e.g., local DBs, configs, generated outputs) that are
+    permanently lost when the container is removed. Before proposing removal,
+    inspect exit age, project ownership, writable-layer size (`docker ps -as` /
+    `docker system df -v`), and filesystem changes (`docker diff <container>`).
+    If valuable data lives in the writable layer, export (`docker cp` or
+    `docker export`) to a user-approved destination and verify SHA-256 checksums
+    first.
   - **Build cache**: Separate **private reclaimable** cache (`docker builder
     prune` or specific BuildKit IDs) from cache shared with retained images.
-  - **Local volumes (HIGH RISK)**: Volumes are the **only** Docker objects that
-    can hold irreplaceable user files or databases (e.g., agent sandbox volumes
-    like `sandbox-vol-*`). Before deleting any volume group:
+  - **Local volumes (HIGH RISK)**: Volumes (alongside container writable
+    layers) hold persistent user files or databases that cannot be regenerated
+    once removed (e.g., agent sandbox volumes like `sandbox-vol-*`). Before
+    deleting any volume group:
     1. Verify 0 containers are attached and check whether the owning app's DB
        still references them.
-    2. Inspect contents; if user files exist, export non-dot user files to a
-       user-approved folder and verify checksums (MD5/SHA-256) before `docker
-       volume rm`.
+    2. Inspect **all** contents including hidden dotfiles and dot-directories
+       (e.g., `.git`, `.env`, application state/config). Export all user data
+       (including hidden entries) to a user-approved folder and verify SHA-256
+       checksums before `docker volume rm`. Exclude specific dot-directories
+       (such as `.cache`, `.npm`, `.pip`) only after confirming they are
+       rebuildable caches or getting explicit user approval to discard them,
+       and record all exclusions in the maintenance log.
 - **Sparse disk trim**: `Docker.raw` is sparse. After pruning, measure `df -k`
   and `du -sh ~/Library/Containers/com.docker.docker` (or `stat`/512-byte
   blocks) again after 10–30 seconds to capture actual macOS space reclamation.

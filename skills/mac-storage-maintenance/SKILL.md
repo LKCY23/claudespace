@@ -65,7 +65,7 @@ then present findings grouped into three tiers:
 | Tier | Meaning | Action Rule |
 |---|---|---|
 | **Tier 1: Zero data loss** | Pure download/build caches, dangling Docker images, old app updaters | Safe candidates; still list exact sizes and wait for approval |
-| **Tier 2: Real data / active tools** | VMs, Docker volumes, research repos/worktrees, `.git` bloat, dual toolchains, WeChat/Lark, Downloads/Documents | Investigate ownership, dependencies, and project rules first; archive or ask user to decide |
+| **Tier 2: Real data / active tools** | VMs, Docker volumes & container writable layers, research repos/worktrees, `.git` bloat, dual toolchains, WeChat/Lark, Downloads/Documents | Investigate ownership, dependencies, and project rules first; archive or ask user to decide |
 | **Tier 3: Leave** | Active projects, running services, in-use runtimes/indexes (e.g., `qmd` models, active `codex-primary-runtime`), system folders | Report size for completeness; do not propose deleting |
 
 **macOS UI Storage category traps:**
@@ -95,8 +95,8 @@ Execute **one approved category or numbered list at a time**:
 
 ### Phase 4: Archive-Verify-Delete for Large or Irreplaceable Data
 
-For VMs (UTM, Lume), Docker volumes holding user outputs, or decommissioned
-cross-machine project folders, follow
+For VMs (UTM, Lume), Docker volumes or container writable layers holding user
+outputs, or decommissioned cross-machine project folders, follow
 [references/archive-and-log-templates.md](references/archive-and-log-templates.md):
 
 1. **Check project & service dependencies first:** Read the target repo's
